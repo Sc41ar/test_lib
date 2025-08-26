@@ -1,0 +1,43 @@
+package org.example.model.entities;
+
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import javax.persistence.*;
+import java.time.LocalDate;
+
+
+
+@Entity
+@Table(name = "clients")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Client {
+
+
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(nullable = false)
+    private Long id;
+
+    @Column(name = "firstname")
+    private String firstname;
+
+    @Column(name = "secondname")
+    private String secondname;
+
+    @Column(name = "lastname")
+    private String lastname;
+
+    @Column(name = "birthdate")
+    private LocalDate birthDate;
+
+
+
+}
