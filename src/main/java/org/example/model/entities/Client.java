@@ -8,6 +8,8 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 
 
@@ -39,5 +41,8 @@ public class Client {
     private LocalDate birthDate;
 
 
+
+    @OneToMany(mappedBy = "client", orphanRemoval = true)
+    private Set<BorrowRecord> borrowRecords = new LinkedHashSet<>();
 
 }
