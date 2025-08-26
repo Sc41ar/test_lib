@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -34,6 +35,7 @@ public class BorrowRecord {
     @JoinColumn(name = "client_id")
     private Client client;
 
+    @CreationTimestamp
     @Column(name = "borrowed_at", nullable = false)
     private LocalDateTime borrowedAt;
 
