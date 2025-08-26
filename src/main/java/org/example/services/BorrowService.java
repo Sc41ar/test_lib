@@ -16,7 +16,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-class BorrowService {
+public class BorrowService {
 
     private final BorrowRecordRepository borrowRepository;
 

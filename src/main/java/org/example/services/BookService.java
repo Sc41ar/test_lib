@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-class BookService {
+public class BookService {
 
 
 
@@ -38,18 +38,24 @@ class BookService {
         return books.stream().map(bookMapper::toDto).collect(Collectors.toList());
     }
 
-    public BookDto updateBook(BookDto bookDto, Long id) {
+    public void updateBook(BookDto bookDto, Long id) {
         if (!bookRepository.existsById(id)) {
             throw new RuntimeException("Book not found");
         }
 
         Book book = bookRepository.save(bookMapper.toEntity(bookDto));
 
-        return bookMapper.toDto(book);
+        bookMapper.toDto(book);
     }
 
     public Book getBookEntityById(Long id) {
         return bookRepository.findById(id).orElse(null);
+    }
+
+
+
+    public Optional<BookDto> getBookById(Long id) {
+        return bookRepository.findById(id).map(bookMapper::toDto);
     }
 
 
