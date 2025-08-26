@@ -38,11 +38,11 @@ public class Book {
     @Column(name = "isbn", nullable = false)
     private String ISBN;
 
-    @ManyToOne
-    @JoinColumn(name = "borrow_record_id")
-    private BorrowRecord borrowRecord;
-
-    @OneToMany(mappedBy = "book", orphanRemoval = true)
+    @OneToMany(mappedBy = "book", orphanRemoval = true,
+            fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE})
     private Set<BorrowRecord> borrowRecords = new LinkedHashSet<>();
 
 

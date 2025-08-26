@@ -42,7 +42,11 @@ public class Client {
 
 
 
-    @OneToMany(mappedBy = "client", orphanRemoval = true)
+    @OneToMany(mappedBy = "client", orphanRemoval = true,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE},
+            fetch = FetchType.LAZY)
     private Set<BorrowRecord> borrowRecords = new LinkedHashSet<>();
 
 }

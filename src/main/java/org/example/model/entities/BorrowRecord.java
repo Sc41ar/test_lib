@@ -26,11 +26,11 @@ public class BorrowRecord {
     @Column(nullable = false)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "book_id")
     private Book book;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne( fetch = FetchType.EAGER)
     @JoinColumn(name = "client_id")
     private Client client;
 
