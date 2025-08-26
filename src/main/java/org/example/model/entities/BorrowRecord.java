@@ -37,8 +37,7 @@ public class BorrowRecord {
     @Column(name = "borrowed_at", nullable = false)
     private LocalDateTime borrowedAt;
 
-    @Column(name = "returned_at", nullable = false)
-    private LocalDateTime returnedAt;
+
 
 
 
