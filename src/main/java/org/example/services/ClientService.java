@@ -40,8 +40,12 @@ public class ClientService {
         if (!clientRepository.existsById(id)) {
             throw new RuntimeException("Client not found");
         }
+        Client client = clientRepository.findById(id).orElse(clientMapper.toEntity(clientDto));
+        client.setFirstname(clientDto.getFirstname());
+        client.setLastname(clientDto.getLastname());
+        client.setSecondname(clientDto.getSecondname());
 
-        Client client = clientRepository.save(clientMapper.toEntity(clientDto));
+        client = clientRepository.save(client);
 
         clientMapper.toDto(client);
     }

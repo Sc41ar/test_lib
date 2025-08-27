@@ -3,10 +3,10 @@ package org.example.model.dto;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Value;
 import org.hibernate.validator.constraints.Length;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 
@@ -19,6 +19,7 @@ import java.io.Serializable;
 public class BookDto implements Serializable {
 
 
+    private Long id;
 
     @NotBlank(message = "constraints violation ")
     @Length(message = "constraints violation ", max = 255)

@@ -43,7 +43,12 @@ public class BookService {
             throw new RuntimeException("Book not found");
         }
 
-        Book book = bookRepository.save(bookMapper.toEntity(bookDto));
+        Book book = bookRepository.findById(id).orElse(bookMapper.toEntity(bookDto));
+        book.setAuthor(bookDto.getAuthor());
+        book.setTitle(bookDto.getTitle());
+        book.setISBN(bookDto.getISBN());
+
+        book = bookRepository.save(book);
 
         bookMapper.toDto(book);
     }

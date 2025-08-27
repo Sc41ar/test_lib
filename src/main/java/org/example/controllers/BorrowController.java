@@ -6,6 +6,7 @@ import org.example.model.dto.BorrowRecordDto;
 import org.example.services.BookService;
 import org.example.services.BorrowService;
 import org.example.services.ClientService;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ import javax.validation.Valid;
 
 
 
-@RestController
+@Controller
 @RequestMapping("/borrow")
 @RequiredArgsConstructor
 class BorrowController {

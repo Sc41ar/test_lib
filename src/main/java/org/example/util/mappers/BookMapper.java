@@ -14,6 +14,7 @@ public class BookMapper {
         if (book == null) return null;
 
         BookDto dto = new BookDto();
+        dto.setId(book.getId());
         dto.setTitle(book.getTitle());
         dto.setAuthor(book.getAuthor());
         dto.setISBN(book.getISBN());

@@ -4,6 +4,7 @@ package org.example.controllers;
 import lombok.RequiredArgsConstructor;
 import org.example.model.dto.ClientDto;
 import org.example.services.ClientService;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +13,7 @@ import javax.validation.Valid;
 
 
 
-@RestController
+@Controller
 @RequestMapping("/clients")
 @RequiredArgsConstructor
 public class ClientController {

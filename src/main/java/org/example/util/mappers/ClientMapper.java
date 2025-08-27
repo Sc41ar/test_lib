@@ -13,6 +13,7 @@ public class ClientMapper {
         if (client == null) return null;
 
         ClientDto dto = new ClientDto();
+        dto.setId(client.getId());
         dto.setFirstname(client.getFirstname());
         dto.setLastname(client.getLastname());
         dto.setSecondname(client.getSecondname());
