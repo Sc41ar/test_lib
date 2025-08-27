@@ -49,4 +49,14 @@ public class Client {
             fetch = FetchType.LAZY)
     private Set<BorrowRecord> borrowRecords = new LinkedHashSet<>();
 
+
+    public String getFullName() {
+        if (this.firstname != null && this.lastname != null && this.secondname != null) {
+            return this.firstname + " " + this.secondname + " " + this.lastname;
+        }
+        else {
+            return "";
+        }
+    }
+
 }

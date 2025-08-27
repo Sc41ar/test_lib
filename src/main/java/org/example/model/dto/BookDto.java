@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
 
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 
@@ -23,13 +22,13 @@ public class BookDto implements Serializable {
 
     @NotBlank(message = "constraints violation ")
     @Length(message = "constraints violation ", max = 255)
-    private String title = "";
+    private String title;
     @NotBlank(message = "constraints violation ")
     @Length(message = "constraints violation ", max = 255)
-    private String author = "";
+    private String author;
     @NotBlank(message = "constraints violation ")
     @Length(message = "constraints violation ", max = 255)
-    private String ISBN = "";
+    private String ISBN;
 
 
 

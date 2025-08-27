@@ -3,6 +3,7 @@ package org.example.services;
 
 import lombok.RequiredArgsConstructor;
 import org.example.model.dto.BorrowRecordDto;
+import org.example.model.dto.ClientBorrowDto;
 import org.example.model.entities.Book;
 import org.example.model.entities.BorrowRecord;
 import org.example.model.entities.Client;
@@ -10,7 +11,9 @@ import org.example.repositories.BorrowRecordRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 
@@ -39,6 +42,31 @@ public class BorrowService {
         borrowRecord.setClient(client);
 
         return borrowRepository.save(borrowRecord);
+    }
+
+
+    public List<ClientBorrowDto> getBorrows() {
+        List<BorrowRecord> borrows = borrowRepository.findAll();
+
+        List<ClientBorrowDto> clientBorrowDtos = new ArrayList<>();
+        clientBorrowDtos = borrows.stream().map(borrow ->
+            {
+
+                ClientBorrowDto clientBorrowDto = new ClientBorrowDto();
+
+                clientBorrowDto.setClientFullName(borrow.getClient().getFullName());
+                clientBorrowDto.setClientBirthDate(borrow.getClient().getBirthDate());
+
+                clientBorrowDto.setBookTitle(borrow.getBook().getTitle());
+                clientBorrowDto.setBookAuthor(borrow.getBook().getAuthor());
+                clientBorrowDto.setBookISBN(borrow.getBook().getISBN());
+
+                clientBorrowDto.setBorrowDate(borrow.getBorrowedAt());
+
+                return clientBorrowDto;
+            }).collect(Collectors.toList());
+
+        return clientBorrowDtos;
     }
 
 
